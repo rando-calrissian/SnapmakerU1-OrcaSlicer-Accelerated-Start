@@ -1,6 +1,6 @@
 SET_PRINT_AUTO_BED_LEVELING ENABLE=1
 SET_TIME_LAPSE_CAMERA ENABLE=1
-;===== date: 20260128, reordered start 20261227 =====================
+;===== date: 20260128, reordered start 20261227b =====================
 
 PRINT_START
 DEFECT_DETECTION_START
@@ -53,27 +53,33 @@ T{initial_extruder}
 M109 T{initial_extruder} S{nozzle_temperature[initial_extruder]}
 SM_PRINT_PREEXTRUDE_FILAMENT INDEX={initial_extruder}
 
-;===== bed check with the camera, the nozzle cools meanwhile =====
+;===== cool down at the side fan =====
+; the bed check touches the bed: wait here until the nozzle is down to the cleaning temperature
 M106 S255
-M106 P2 S0
-MOVE_TO_DISCARD_FILAMENT_POSITION
-; the check touches the bed: wait here until the nozzle is down to the cleaning temperature
-M109 T{initial_extruder} S{nozzle_temperature[initial_extruder] - 50}
-ROUGHLY_CLEAN_NOZZLE_WITH_DISCARD
-; carry on cooling during the check, the fan stays on
-M104 T{initial_extruder} S{nozzle_temperature[initial_extruder] - 90}
-MOVE_TO_XY_IDLE_POSITION_EXTRUDER
+M106 P2 S255
+MOVE_TO_XY_IDLE_POSITION_EXTRUDER SPEED=400
 G90
+G0 X5 Y140 F24000
+M109 T{initial_extruder} S{nozzle_temperature[initial_extruder] - 50}
+M106 P2 S0
+MOVE_TO_DISCARD_FILAMENT_POSITION SPEED=400
+ROUGHLY_CLEAN_NOZZLE_WITH_DISCARD
+
+;===== bed check with the camera, the nozzle carries on cooling, the fan stays on =====
+M104 T{initial_extruder} S{nozzle_temperature[initial_extruder] - 90}
+MOVE_TO_XY_IDLE_POSITION_EXTRUDER SPEED=400
+G90
+G0 X5 Y5 F24000
 DEFECT_DETECTION_DETECT_BED
 
 ;===== 粗回零 =================
 T{initial_extruder}
 M106 S255
 M106 P2 S0
-MOVE_TO_DISCARD_FILAMENT_POSITION
+MOVE_TO_DISCARD_FILAMENT_POSITION SPEED=400
 M109 T{initial_extruder} S{nozzle_temperature[initial_extruder] - 90}
 ROUGHLY_CLEAN_NOZZLE_WITH_DISCARD
-MOVE_TO_XY_IDLE_POSITION_EXTRUDER
+MOVE_TO_XY_IDLE_POSITION_EXTRUDER SPEED=400
 M107
 G28 Z I140 J140 SAMPLES 1 ; rough, Z is homed again below (stock: 3 samples)
 
@@ -86,16 +92,23 @@ DETECT_BED_PLATE
 M106 S255
 G90
 G0 Z5 F10000
-MOVE_TO_DISCARD_FILAMENT_POSITION
+MOVE_TO_DISCARD_FILAMENT_POSITION SPEED=400
 M109 S{nozzle_temperature[initial_extruder] - 50}
 ROUGHLY_CLEAN_NOZZLE
-MOVE_TO_XY_IDLE_POSITION_EXTRUDER
+MOVE_TO_XY_IDLE_POSITION_EXTRUDER SPEED=400
 FINELY_CLEAN_NOZZLE_STAGE_1
+; cool down at the side fan before the second cleaning, so that nothing oozes between it and the final Z homing
 M104 S{nozzle_temperature[initial_extruder] - 90}
+M106 P2 S255
+G90
 G0 Z5 F10000
-MOVE_TO_DISCARD_FILAMENT_POSITION
+MOVE_TO_XY_IDLE_POSITION_EXTRUDER SPEED=400
+G0 X5 Y140 F24000
+M109 S{nozzle_temperature[initial_extruder] - 90}
+M106 P2 S0
+MOVE_TO_DISCARD_FILAMENT_POSITION SPEED=400
 ROUGHLY_CLEAN_NOZZLE
-MOVE_TO_XY_IDLE_POSITION_EXTRUDER
+MOVE_TO_XY_IDLE_POSITION_EXTRUDER SPEED=400
 FINELY_CLEAN_NOZZLE_STAGE_2
 
 ;===== 精回零 =================

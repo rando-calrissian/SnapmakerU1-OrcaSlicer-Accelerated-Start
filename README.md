@@ -26,15 +26,19 @@ The first commit is OrcaSlicer's own start G-code, so
 | Homes Z the first time with fewer probes, the final Z homing is unchanged | 5 s |
 | Bed leveling without the scan of the four corners, and without the 60 s soak up to a bed temperature of 70 °C | 94 s |
 | Accepts a bed that is up to 5 °C too warm instead of waiting for it to cool down | depends on the bed |
+| Cools the nozzle at the printer's side fan (X5 Y140), before the bed check and before the second nozzle cleaning | not measured yet |
+| Moves between the positions at 400 mm/s instead of 200 | not measured yet |
 
 Before each step that touches the bed, the G-code waits for the nozzle to be at
-most 50 °C below print temperature, and 90 °C below for homing Z and the mesh.
+most 50 °C below print temperature, and 90 °C below for homing Z, the second nozzle
+cleaning and the mesh.
 OrcaSlicer's start does the camera check at 140 °C and the plate check at 90 °C
 below, so the nozzle is hotter in those two.
 
 ## Measured start times
 
 Time from the start of the print to the first layer, from `klippy.log`, one run each.
+Measured before the side fan and the faster moves were added (commit `739e5da`).
 
 | | OrcaSlicer 2.5.5 | This |
 |---|---|---|
