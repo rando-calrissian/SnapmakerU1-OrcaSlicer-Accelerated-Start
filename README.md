@@ -59,6 +59,13 @@ heats up and cools down for it. The Print Start mod in
 fixes that. It also skips the heating when the purge is turned off, which the
 "Purge off" time above needs. Without the mod this start G-code still works.
 
+## Purge test
+
+`purge-test/purge_test.cfg` shortens the purge from 20 mm and a 5 s wait to 5 mm and
+1.5 s. It is a Klipper file for testing, separate from the start G-code: copy it to
+`extended/klipper/` on the printer and restart Klipper. Soft filament gets 10 mm at a
+lower speed and the full wait. Print quality with it has not been checked yet.
+
 ## License
 
 AGPL-3.0, like OrcaSlicer, which the start G-code comes from.
