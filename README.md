@@ -26,7 +26,7 @@ The first commit is OrcaSlicer's own start G-code, so
 | Homes Z the first time with fewer probes, the final Z homing is unchanged | 5 s |
 | Bed leveling without the scan of the four corners, and without the 60 s soak up to a bed temperature of 70 °C | 94 s |
 | Accepts a bed that is up to 5 °C too warm instead of waiting for it to cool down | depends on the bed |
-| Cools the nozzle at the printer's side fan (X5 Y140), before the bed check and before the second nozzle cleaning | not measured yet |
+| Cools the nozzle down before the second nozzle cleaning instead of after it, so that nothing oozes before the final Z homing | costs about 7 s |
 | Moves between the positions at 400 mm/s instead of 200 | not measured yet |
 
 Before each step that touches the bed, the G-code waits for the nozzle to be at
@@ -38,7 +38,8 @@ below, so the nozzle is hotter in those two.
 ## Measured start times
 
 Time from the start of the print to the first layer, from `klippy.log`, one run each.
-Measured before the side fan and the faster moves were added (commit `739e5da`).
+Measured with commit `739e5da`, before the faster moves and the later second cleaning
+were added.
 
 | | OrcaSlicer 2.5.5 | This |
 |---|---|---|
@@ -49,6 +50,13 @@ Measured before the side fan and the faster moves were added (commit `739e5da`).
 Tested with firmware 2.2.0 (Extended Firmware with the Print Start mod), a 0.4 mm
 nozzle, PLA at 220 °C and one toolhead. Other materials and prints with several
 toolheads have not been tried yet.
+
+## Why it does not use the side fan
+
+An earlier version (`ff40f0e`) cooled the nozzle at the side fan, at X5 Y140, as the
+printer's own toolhead calibration does. It made no difference: with the part cooling
+fan on, `fan-test/side_fan_test.cfg` measured 2.0 to 2.1 °C/s with the side fan at
+3125 rpm, at four places, and 2.1 to 2.2 °C/s without it.
 
 ## Purge at the start
 
