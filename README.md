@@ -27,7 +27,7 @@ The first commit is OrcaSlicer's own start G-code, so
 | Bed leveling without the scan of the four corners, and without the 60 s soak up to a bed temperature of 70 °C | 94 s |
 | Accepts a bed that is up to 5 °C too warm instead of waiting for it to cool down | depends on the bed |
 | Cools the nozzle down before the second nozzle cleaning instead of after it, so that nothing oozes before the final Z homing | costs about 7 s |
-| Moves between the positions at 400 mm/s instead of 200 | not measured yet |
+| Moves to and from the purge position at 400 mm/s instead of 200 | under 2 s, calculated |
 
 Before each step that touches the bed, the G-code waits for the nozzle to be at
 most 50 °C below print temperature, and 90 °C below for homing Z, the second nozzle
