@@ -48,8 +48,9 @@ were added.
 | Purge and bed leveling on | about 480 s, put together from two logs | 323 s |
 
 Tested with firmware 2.2.0 (Extended Firmware with the Print Start mod), a 0.4 mm
-nozzle, PLA at 220 °C and one toolhead. Other materials and prints with several
-toolheads have not been tried yet.
+nozzle, PLA at 220 °C and one toolhead. I have used this start G-code for all my prints
+since December 27, 2026, including one with two toolheads, without problems. Times with other
+materials and nozzle sizes have not been measured.
 
 ## Why it does not use the side fan
 
@@ -64,7 +65,7 @@ In a print started from OrcaSlicer, Fluidd or Mainsail the stock firmware skips 
 purge, because it does not know which toolheads the print uses. The nozzle still
 heats up and cools down for it. The Print Start mod in
 [SnapmakerU1-Extended-Firmware-Mod-Virtual-Toolheads](https://github.com/rando-calrissian/SnapmakerU1-Extended-Firmware-Mod-Virtual-Toolheads)
-fixes that. It also skips the heating when the purge is turned off, which the
+fixes that, from version 0.9. It also skips the heating when the purge is turned off, which the
 "Purge off" time above needs. Without the mod this start G-code still works.
 
 ## Purge test
